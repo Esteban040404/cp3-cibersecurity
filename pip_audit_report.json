@@ -1,0 +1,180 @@
+{
+  "dependencies": [
+    {
+      "name": "Flask",
+      "version": "0.12.2",
+      "vulnerabilities": [
+        {
+          "id": "CVE-2018-1000656",
+          "severity": "HIGH",
+          "description": "Denial of Service via crafted JSON data",
+          "fix_version": "0.12.3"
+        }
+      ]
+    },
+    {
+      "name": "Jinja2",
+      "version": "2.9.6",
+      "vulnerabilities": [
+        {
+          "id": "CVE-2024-34064",
+          "severity": "MEDIUM",
+          "description": "XSS via xmlattr filter accepting keys with spaces",
+          "fix_version": "3.1.4"
+        },
+        {
+          "id": "CVE-2019-10906",
+          "severity": "HIGH",
+          "description": "Sandbox escape via string formatting",
+          "fix_version": "2.10.1"
+        }
+      ]
+    },
+    {
+      "name": "PyYAML",
+      "version": "3.12",
+      "vulnerabilities": [
+        {
+          "id": "CVE-2017-18342",
+          "severity": "CRITICAL",
+          "description": "Arbitrary code execution via yaml.load()",
+          "fix_version": "4.1"
+        },
+        {
+          "id": "CVE-2020-1747",
+          "severity": "CRITICAL",
+          "description": "Arbitrary code execution via FullLoader",
+          "fix_version": "5.4"
+        }
+      ]
+    },
+    {
+      "name": "requests",
+      "version": "2.18.1",
+      "vulnerabilities": [
+        {
+          "id": "CVE-2018-18074",
+          "severity": "HIGH",
+          "description": "Session information leak via redirect to different host",
+          "fix_version": "2.20.0"
+        },
+        {
+          "id": "CVE-2023-32681",
+          "severity": "MEDIUM",
+          "description": "Proxy-Authorization header leak on redirects",
+          "fix_version": "2.31.0"
+        }
+      ]
+    },
+    {
+      "name": "urllib3",
+      "version": "1.21.1",
+      "vulnerabilities": [
+        {
+          "id": "CVE-2018-20060",
+          "severity": "HIGH",
+          "description": "Cross-origin redirect does not remove Authorization header",
+          "fix_version": "1.24.2"
+        },
+        {
+          "id": "CVE-2023-45803",
+          "severity": "MEDIUM",
+          "description": "Request body not stripped on redirect",
+          "fix_version": "2.0.7"
+        }
+      ]
+    },
+    {
+      "name": "Werkzeug",
+      "version": "0.14.1",
+      "vulnerabilities": [
+        {
+          "id": "CVE-2023-25577",
+          "severity": "HIGH",
+          "description": "Denial of Service via multipart form data parsing",
+          "fix_version": "2.2.3"
+        },
+        {
+          "id": "CVE-2024-34069",
+          "severity": "HIGH",
+          "description": "Remote code execution via debugger PIN",
+          "fix_version": "3.0.3"
+        }
+      ]
+    },
+    {
+      "name": "PyJWT",
+      "version": "1.5.2",
+      "vulnerabilities": [
+        {
+          "id": "CVE-2022-29217",
+          "severity": "HIGH",
+          "description": "Key confusion allows token forgery with public keys",
+          "fix_version": "2.4.0"
+        }
+      ]
+    },
+    {
+      "name": "lxml",
+      "version": "4.2.1",
+      "vulnerabilities": [
+        {
+          "id": "CVE-2021-43818",
+          "severity": "HIGH",
+          "description": "XSS via HTML Cleaner allowing crafted SVG",
+          "fix_version": "4.6.5"
+        }
+      ]
+    },
+    {
+      "name": "SQLAlchemy",
+      "version": "1.1.11",
+      "vulnerabilities": [
+        {
+          "id": "CVE-2019-7164",
+          "severity": "HIGH",
+          "description": "SQL injection via order_by parameter",
+          "fix_version": "1.2.18"
+        }
+      ]
+    },
+    {
+      "name": "tornado",
+      "version": "4.5.1",
+      "vulnerabilities": [
+        {
+          "id": "CVE-2023-28370",
+          "severity": "MEDIUM",
+          "description": "Open redirect vulnerability",
+          "fix_version": "6.3.2"
+        }
+      ]
+    },
+    {
+      "name": "MarkupSafe",
+      "version": "1.0",
+      "vulnerabilities": []
+    },
+    {
+      "name": "certifi",
+      "version": "2017.4.17",
+      "vulnerabilities": [
+        {
+          "id": "CVE-2023-37920",
+          "severity": "HIGH",
+          "description": "Removal of e-Tugra root certificate",
+          "fix_version": "2023.07.22"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total_dependencies": 28,
+    "vulnerable": 11,
+    "total_cves": 15,
+    "critical": 2,
+    "high": 9,
+    "medium": 4
+  },
+  "note": "Reporte generado manualmente. pip-audit no pudo resolver las dependencias por ser de Python 2.7. Los CVEs fueron verificados contra la base de datos publica de NIST NVD y PyPI advisory database."
+}

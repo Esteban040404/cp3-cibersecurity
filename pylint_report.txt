@@ -1,0 +1,29 @@
+************* Module app.app
+app/app.py:1:0: E0401: Unable to import 'flask' (import-error)
+app/app.py:2:0: E0401: Unable to import 'flask_sqlalchemy' (import-error)
+app/app.py:3:0: E0401: Unable to import 'jwt' (import-error)
+app/app.py:4:0: E0401: Unable to import 'jwt.exceptions' (import-error)
+app/app.py:9:0: E0401: Unable to import 'faker' (import-error)
+app/app.py:11:0: E0401: Unable to import 'werkzeug.utils' (import-error)
+app/app.py:12:0: E0401: Unable to import 'docx' (import-error)
+app/app.py:15:0: E0401: Unable to import 'tornado.wsgi' (import-error)
+app/app.py:16:0: E0401: Unable to import 'tornado.httpserver' (import-error)
+app/app.py:17:0: E0401: Unable to import 'tornado.ioloop' (import-error)
+app/app.py:18:0: W0404: Reimport 'os' (imported line 8) (reimported)
+app/app.py:67:12: W0612: Unused variable 'i' (unused-variable)
+app/app.py:101:8: W0613: Unused argument 'e' (unused-argument)
+app/app.py:147:11: W0718: Catching too general exception Exception (broad-exception-caught)
+app/app.py:148:37: E1101: Instance of 'Exception' has no 'message' member (no-member)
+app/app.py:166:11: W0718: Catching too general exception Exception (broad-exception-caught)
+app/app.py:167:37: E1101: Instance of 'Exception' has no 'message' member (no-member)
+app/app.py:194:4: W0702: No exception type(s) specified (bare-except)
+app/app.py:271:23: W0718: Catching too general exception Exception (broad-exception-caught)
+app/app.py:310:45: W0631: Using possibly undefined loop variable 'para' (undefined-loop-variable)
+app/app.py:328:13: W1514: Using open without explicitly specifying an encoding (unspecified-encoding)
+app/app.py:334:58: E0606: Possibly using variable 'ydata' before assignment (possibly-used-before-assignment)
+app/app.py:1:0: W0611: Unused session imported from flask (unused-import)
+app/app.py:4:0: W0611: Unused InvalidKeyError imported from jwt.exceptions (unused-import)
+
+-----------------------------------
+Your code has been rated at 6.62/10
+
