@@ -23,9 +23,9 @@ app_port = os.environ.get('APP_PORT', 5050)
 
 app = Flask(__name__, template_folder='templates')
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///test.db'
-app.config['SECRET_KEY_HMAC'] = 'secret'
-app.config['SECRET_KEY_HMAC_2'] = 'am0r3C0mpl3xK3y'
-app.secret_key = 'F12Zr47j\3yX R~X@H!jmM]Lwf/,?KT'
+app.config['SECRET_KEY_HMAC'] = os.environ.get('SECRET_KEY_HMAC', 'changeme-insecure-default')
+app.config['SECRET_KEY_HMAC_2'] = os.environ.get('SECRET_KEY_HMAC_2', 'changeme-insecure-default')
+app.secret_key = os.environ.get('FLASK_SECRET_KEY', 'changeme-insecure-default')
 app.config['STATIC_FOLDER'] = None
 
 db = SQLAlchemy(app)
@@ -59,8 +59,8 @@ def setup_users():
 
     if not User.query.first():
         user = User()
-        user.username = 'admin'
-        user.password = 'admin123'
+        user.username = os.environ.get('ADMIN_USER', 'admin')
+        user.password = hashlib.sha256(os.environ.get('ADMIN_PASS', 'admin123').encode()).hexdigest()
         db.session.add(user)
         db.session.commit()
     if not Customer.query.first():
@@ -94,9 +94,8 @@ def verify_jwt(token):
         return False
 
 def insecure_verify(token):
-    decoded = jwt.decode(token, verify = False)
-    print(decoded)
-    return True
+    # CORREGIDO: ahora usa la misma verificacion segura en lugar de omitir la firma
+    return verify_jwt(token)
 
 @app.errorhandler(404)
 def pnf(e):
@@ -179,7 +178,8 @@ def login():
         print(content)
         username = content['username']
         password = content['password']
-        auth_user = User.query.filter_by(username = username, password = password).first()
+        hashed_password = hashlib.sha256(password.encode()).hexdigest()
+        auth_user = User.query.filter_by(username = username, password = hashed_password).first()
         if auth_user:
             auth_token = jwt.encode({'user': username, 'exp': get_exp_date(), 'nbf': datetime.datetime.utcnow(), 'iss': 'we45', 'iat': datetime.datetime.utcnow()}, app.config['SECRET_KEY_HMAC'], algorithm='HS256')
             resp = Response(json.dumps({'Authenticated': True, "User": username}))
